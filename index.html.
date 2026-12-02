@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.A.R.V.I.S.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080c12;color:#edf5fa;font-family:Arial,sans-serif}
+header{padding:22px;border-bottom:1px solid #293744;letter-spacing:4px;font-size:22px;font-weight:bold}
+header span{color:#e34b43}
+main{max-width:650px;margin:auto;padding:25px 18px 110px;text-align:center}
+.status{color:#83d9ef;font-size:12px;letter-spacing:3px}
+.core{width:155px;height:155px;border-radius:50%;border:2px solid #83d9ef;margin:35px auto;display:grid;place-items:center;box-shadow:0 0 25px #1688aa}
+.core b{font-size:22px;letter-spacing:4px}
+h1{font-size:27px}
+.sub{color:#8fa4b5;font-size:14px}
+.panel{background:#121c27;border:1px solid #293b4b;border-radius:17px;padding:17px;margin-top:25px;text-align:left}
+.panel h2{font-size:12px;color:#83d9ef;letter-spacing:2px}
+#chat{height:250px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.msg{padding:12px;border-radius:12px;font-size:14px;line-height:1.5;max-width:90%}
+.bot{background:#1b3040;align-self:flex-start}
+.user{background:#174d70;align-self:flex-end}
+.controls{position:fixed;bottom:0;left:0;right:0;background:#0b1119;padding:14px;display:flex;gap:8px}
+input{min-width:0;flex:1;background:#172431;color:white;border:1px solid #405365;border-radius:12px;padding:13px;font-size:16px}
+button{background:#a93435;color:white;border:0;border-radius:12px;padding:12px;font-weight:bold}
+button:active{opacity:.7}
+</style>
+</head>
+<body>
+<header>J.A.R.V.I.S<span>.</span></header>
+<main>
+<div class="status">PERSONAL AI SYSTEM · DEMO</div>
+<div class="core"><b>J.A.R.V.I.S.</b></div>
+<h1>Guten Abend.</h1>
+<div class="sub">Ihr persönlicher Assistent ist bereit.</div>
+<div class="panel">
+<h2>ASSISTANT CHANNEL</h2>
+<div id="chat">
+<div class="msg bot">Guten Abend. Ich bin JARVIS. Wie kann ich Ihnen helfen?</div>
+</div>
+</div>
+</main>
+<div class="controls">
+<input id="message" placeholder="Nachricht eingeben..." autocomplete="off">
+<button onclick="send()">Senden</button>
+<button onclick="speak()">🔊</button>
+</div>
+<script>
+let last="";
+function add(t,c){
+let d=document.createElement("div");
+d.className="msg "+c;
+d.textContent=t;
+let chat=document.getElementById("chat");
+chat.appendChild(d);
+chat.scrollTop=chat.scrollHeight;
+}
+function send(){
+let i=document.getElementById("message");
+let q=i.value.trim();
+if(!q)return;
+add(q,"user");
+i.value="";
+let a="Nachricht empfangen. Ich befinde mich aktuell im Demo-Modus. Für echte KI-Funktionen benötige ich noch eine sichere KI-Verbindung.";
+if(q.toLowerCase().includes("hallo"))a="Guten Abend. Schön, dass Sie da sind. Wie kann ich Ihnen helfen?";
+if(q.toLowerCase().includes("name"))a="Mein Name ist JARVIS. Ihr persönlicher Assistent.";
+if(q.toLowerCase().includes("hilfe"))a="Ich bin Ihre JARVIS-Demo. Wir können mein System gemeinsam weiterentwickeln.";
+if(q.toLowerCase().includes("zeit"))a="Die aktuelle Uhrzeit ist "+new Date().toLocaleTimeString("de-DE")+".";
+last=a;
+add(a,"bot");
+}
+function speak(){
+if(last&&"speechSynthesis" in window){
+speechSynthesis.cancel();
+speechSynthesis.speak(new SpeechSynthesisUtterance(last));
+}
+}
+document.getElementById("message").addEventListener("keydown",e=>{
+if(e.key==="Enter")send();
+});
+</script>
+</body>
+</html>
